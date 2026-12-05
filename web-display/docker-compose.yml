@@ -6,6 +6,7 @@ services:
       - ./dist:/output
 
   nginx:
+    restart: always
     depends_on:
       fe_build:
         condition: service_completed_successfully
@@ -23,6 +24,7 @@ services:
       - broker_network
 
   nginx_ssl_auth:
+    restart: always
     depends_on:
       nginx:
         condition: service_started

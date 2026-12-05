@@ -1,5 +1,6 @@
 services:
   stream_analysis:
+    restart: always
     build:
       context: ./
     ports:

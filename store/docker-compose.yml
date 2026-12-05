@@ -1,5 +1,6 @@
 services:
   timescaledb:
+    restart: always
     image: timescale/timescaledb:latest-pg17
     ports:
       - 5432:5432
@@ -21,6 +22,7 @@ services:
     command: ["postgres", "-c", "log_statement=all"]
 
   sub_store:
+    restart: always
     build:
       context: ./
       dockerfile: ./sub_store.Dockerfile
@@ -35,6 +37,7 @@ services:
     command: ["python3", "./sub_store.py", "--loglevel", "info"]
 
   query_api:
+    restart: always
     build:
       context: ./
       dockerfile: ./query_api.Dockerfile

@@ -1,5 +1,6 @@
 services:
   broker:
+    restart: always
     build:
       context: ./
     ports:

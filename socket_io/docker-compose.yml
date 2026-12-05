@@ -1,5 +1,6 @@
 services:
   socket_io_server:
+    restart: always
     build:
       context: ./
       dockerfile: ./Dockerfile

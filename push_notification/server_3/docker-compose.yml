@@ -1,5 +1,6 @@
 services:
   valkey:
+    restart: always
     image: valkey/valkey:8-alpine
     ports:
       - 6379:6379
@@ -7,6 +8,7 @@ services:
       - broker_network
 
   pushnotifications:
+    restart: always
     build:
       context: ./
       dockerfile: ./Dockerfile
